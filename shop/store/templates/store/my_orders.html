@@ -1,0 +1,5 @@
+{% extends "store/base.html" %}
+{% block content %}<h1>My orders</h1>
+<table><tr><th>#</th><th>Date</th><th>Status</th><th>Total</th></tr>
+{% for o in orders %}<tr><td>{{ o.id }}</td><td>{{ o.created|date:"d M Y" }}</td><td>{{ o.get_status_display }}</td><td>₹{{ o.total }}</td></tr>
+{% empty %}<tr><td colspan="4" class="muted">No orders yet.</td></tr>{% endfor %}</table>{% endblock %}

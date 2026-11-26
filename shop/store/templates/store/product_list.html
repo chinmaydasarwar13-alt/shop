@@ -1,0 +1,16 @@
+{% extends "store/base.html" %}
+{% block content %}
+<div class="chips">
+<a href="{% url 'product_list' %}" class="{% if not category %}on{% endif %}">All</a>
+{% for c in categories %}<a href="{% url 'category' c.slug %}" class="{% if category == c %}on{% endif %}">{{ c.name }}</a>{% endfor %}
+</div>
+<div class="grid">
+{% for p in products %}
+<div class="card"><a href="{{ p.get_absolute_url }}"><img src="{{ p.image_url }}" alt="{{ p.name }}"></a>
+<div class="body"><a href="{{ p.get_absolute_url }}"><strong>{{ p.name }}</strong></a>
+<p class="price">₹{{ p.price }}</p>
+{% if p.stock %}<form method="post" action="{% url 'cart_add' p.id %}">{% csrf_token %}<button class="btn">Add to cart</button></form>
+{% else %}<span class="muted">Out of stock</span>{% endif %}</div></div>
+{% empty %}<p class="muted">No products found.</p>{% endfor %}
+</div>
+{% endblock %}
