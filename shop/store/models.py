@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.db import models
 from django.urls import reverse
+from cloudinary.models import CloudinaryField
 
 
 class Category(models.Model):
@@ -20,6 +21,7 @@ class Product(models.Model):
     slug = models.SlugField(unique=True)
     description = models.TextField(blank=True)
     price = models.DecimalField(max_digits=10, decimal_places=2)
+    image = CloudinaryField("image", blank=True, null=True)
     image_url = models.URLField(blank=True)
     stock = models.PositiveIntegerField(default=0)
     active = models.BooleanField(default=True)
