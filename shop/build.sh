@@ -12,5 +12,5 @@ python manage.py migrate
 
 
 
-
+#ssup gng
 
