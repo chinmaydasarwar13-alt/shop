@@ -52,6 +52,15 @@ class ItemInline(admin.TabularInline):
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-    list_display = ("id", "name", "email", "status", "created")
-    list_filter = ("status",)
-    inlines = [ItemInline]
+    list_display = (
+        "id",
+        "name",
+        "email",
+        "status",
+        "payment_status",
+        "created",
+    )
+
+    list_filter = ("status", "payment_status", "created")
+
+    search_fields = ("name", "email", "razorpay_order_id", "razorpay_payment_id")

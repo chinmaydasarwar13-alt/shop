@@ -1,0 +1,73 @@
+
+{% extends "store/base.html" %}
+
+{% block content %}
+
+<h1>Complete Your Payment</h1>
+
+<div class="two">
+    <div>
+        <h3>Order #{{ order.id }}</h3>
+        <p>Name: {{ order.name }}</p>
+        <p>Email: {{ order.email }}</p>
+        <p>Delivery Address: {{ order.address }}</p>
+
+        <h2>Total: ₹{{ order.total }}</h2>
+
+        <form id="payment-form" method="POST" action="{% url 'payment_verify' %}">
+            {% csrf_token %}
+
+            <input type="hidden" name="razorpay_order_id" id="razorpay_order_id">
+            <input type="hidden" name="razorpay_payment_id" id="razorpay_payment_id">
+            <input type="hidden" name="razorpay_signature" id="razorpay_signature">
+
+            <button type="button" class="btn" id="pay-button">
+                Pay ₹{{ order.total }} Now
+            </button>
+        </form>
+    </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+    const options = {
+        key: "{{ razorpay_key_id|escapejs }}",
+        amount: "{{ amount }}",
+        currency: "INR",
+        name: "ShopSphere",
+        description: "Order #{{ order.id }}",
+        order_id: "{{ razorpay_order_id|escapejs }}",
+
+        handler: function (response) {
+            document.getElementById("razorpay_order_id").value =
+                response.razorpay_order_id;
+
+            document.getElementById("razorpay_payment_id").value =
+                response.razorpay_payment_id;
+
+            document.getElementById("razorpay_signature").value =
+                response.razorpay_signature;
+
+            document.getElementById("payment-form").submit();
+        },
+
+        prefill: {
+            name: "{{ order.name|escapejs }}",
+            email: "{{ order.email|escapejs }}"
+        },
+
+        theme: {
+            color: "#3399cc"
+        }
+    };
+
+    const rzp = new Razorpay(options);
+
+    document.getElementById("pay-button").onclick = function (event) {
+        rzp.open();
+        event.preventDefault();
+    };
+</script>
+
+{% endblock %}

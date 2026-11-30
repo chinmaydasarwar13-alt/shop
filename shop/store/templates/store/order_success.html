@@ -1,4 +1,35 @@
+
 {% extends "store/base.html" %}
-{% block content %}<h1>🎉 Thank you, {{ order.name }}!</h1>
-<p>Your order <strong>#{{ order.id }}</strong> has been placed. Total: ₹{{ order.total }}.</p>
-<p><a href="{% url 'product_list' %}">Continue shopping</a></p>{% endblock %}
+
+{% block content %}
+
+<h1>Thank you, {{ order.name }}!</h1>
+
+<h2>Order #{{ order.id }}</h2>
+
+<p>Total: ₹{{ order.total }}</p>
+
+{% if order.payment_status == "paid" %}
+    <p style="color: green;">
+        ✓ Payment successful!
+    </p>
+    <p>Your order has been confirmed.</p>
+
+{% elif order.payment_status == "pending" %}
+    <p style="color: orange;">
+        Payment is pending.
+    </p>
+    <p>Your order has not yet been confirmed.</p>
+
+{% elif order.payment_status == "failed" %}
+    <p style="color: red;">
+        Payment failed.
+    </p>
+    <p>Please try again or contact support.</p>
+{% endif %}
+
+<p>
+    <a href="{% url 'product_list' %}">Continue shopping</a>
+</p>
+
+{% endblock %}
